@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { FetchpostService } from '../../services/fetchpost.service';
 import { MedicationFormDetails } from '../../model/medication-form-details';
 import { AuthService } from 'src/app/user/services/auth.service';
-import { FormGroup, FormBuilder, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-medication-history',
@@ -12,14 +12,14 @@ import { FormGroup, FormBuilder, FormControl } from '@angular/forms';
 })
 export class MedicationHistoryComponent implements OnInit {
   isShown: boolean = false;
-  formValue!: FormGroup;
+  formValue!: UntypedFormGroup;
   medicationDetails: any;
   currentData: any;
   user: any;
   constructor(
     private router: Router,
     private fetchpostservice: FetchpostService,
-    private formbuilder: FormBuilder,
+    private formbuilder: UntypedFormBuilder,
     private authService: AuthService
   ) {}
 

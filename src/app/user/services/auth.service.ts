@@ -19,7 +19,9 @@ export class AuthService {
   public autToken: string | null = null; // to store the user token
   public userData: RegisterData | null = null; // store the user data
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router) {
+    this.checkStorage();
+  }
 
   // to post user data to api
   registerUser(userData: RegisterData) {

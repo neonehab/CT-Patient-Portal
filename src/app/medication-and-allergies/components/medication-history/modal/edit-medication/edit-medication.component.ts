@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'app-edit-medication',
@@ -7,8 +7,8 @@ import { FormGroup, FormBuilder } from '@angular/forms';
   styleUrls: ['./edit-medication.component.scss'],
 })
 export class EditMedicationComponent implements OnInit {
-  formValue!: FormGroup;
-  constructor(private formbuilder: FormBuilder) {}
+  formValue!: UntypedFormGroup;
+  constructor(private formbuilder: UntypedFormBuilder) {}
 
   ngOnInit(): void {
     this.formValue = this.formbuilder.group({

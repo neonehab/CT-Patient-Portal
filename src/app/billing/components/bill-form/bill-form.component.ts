@@ -1,9 +1,9 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import {
   AbstractControl,
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
 } from '@angular/forms';
 import {
@@ -29,9 +29,9 @@ import { PaymentMethodComponent } from '../payment-method/payment-method.compone
   styleUrls: ['./bill-form.component.scss'],
 })
 export class BillFormComponent implements OnInit {
-  paymentForm: FormGroup;
+  paymentForm: UntypedFormGroup;
   today = new Date();
-  billForm: FormGroup;
+  billForm: UntypedFormGroup;
   billing: Billing;
   isEdit: boolean = true;
   isLoading: boolean = true;
@@ -44,7 +44,7 @@ export class BillFormComponent implements OnInit {
   // selectedStatus: any;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private billingService: BillingService,
     private authService: AuthService,
     private router: Router,
@@ -55,10 +55,10 @@ export class BillFormComponent implements OnInit {
   createForm(billing?: Billing) {
     this.billForm = this.fb.group({
       // id: new FormControl(billing?.id || '', [Validators.required]),
-      appointment: new FormControl(billing?.appointment || '', [
+      appointment: new UntypedFormControl(billing?.appointment || '', [
         Validators.required,
       ]),
-      consultationFee: new FormControl(billing?.consultationFee || '', [
+      consultationFee: new UntypedFormControl(billing?.consultationFee || '', [
         Validators.required,
       ]),
     });

@@ -9,7 +9,7 @@ import { AuthService } from 'src/app/user/services/auth.service';
   styleUrls: ['./medication-details.component.scss'],
 })
 export class MedicationDetailsComponent implements OnInit {
-  viewMedicationData: any;
+  viewMedicationData: any = {};
   id: any;
   user: any;
   constructor(

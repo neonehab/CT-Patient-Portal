@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
@@ -13,7 +13,7 @@ import { BillingService } from '../../service/billing.service';
   styleUrls: ['./payment-method.component.scss'],
 })
 export class PaymentMethodComponent implements OnInit {
-  paymentForm: FormGroup;
+  paymentForm: UntypedFormGroup;
   error: string;
   selectedStatus: any;
   strikeCheckout: any = null;
@@ -23,7 +23,7 @@ export class PaymentMethodComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private billingService: BillingService,
     private router: Router,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private snackBar: MatSnackBar
   ) {}
 

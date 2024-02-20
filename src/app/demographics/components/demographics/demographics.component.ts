@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
   NgForm,
   AbstractControl,
@@ -26,7 +26,7 @@ export class DemographicsComponent implements OnInit {
   demographics: Demographics;
 
   errors: any = {};
-  demoForm: FormGroup;
+  demoForm: UntypedFormGroup;
   firstname: string = '';
   lastname: string = '';
   isLoading: boolean = true;
@@ -36,7 +36,7 @@ export class DemographicsComponent implements OnInit {
   minDate: any;
 
   constructor(
-    private formbuilder: FormBuilder,
+    private formbuilder: UntypedFormBuilder,
     private demographicsService: DemographicsService,
     private router: Router,
     private authService: AuthService,
@@ -44,47 +44,47 @@ export class DemographicsComponent implements OnInit {
   ) {}
   createForm(demographics?: Demographics) {
     this.demoForm = this.formbuilder.group({
-      firstname: new FormControl(demographics?.firstname || '', [
+      firstname: new UntypedFormControl(demographics?.firstname || '', [
         Validators.required,
         Validators.minLength(5),
       ]),
-      lastname: new FormControl(demographics?.lastname || '', [
+      lastname: new UntypedFormControl(demographics?.lastname || '', [
         Validators.required,
         Validators.maxLength(15),
         Validators.pattern('^[a-zA-Z]+$'),
       ]),
-      dob: new FormControl(demographics?.dob || '', [Validators.required]),
-      gender: new FormControl(demographics?.gender || '', [
+      dob: new UntypedFormControl(demographics?.dob || '', [Validators.required]),
+      gender: new UntypedFormControl(demographics?.gender || '', [
         Validators.required,
       ]),
-      ethnicity: new FormControl(demographics?.ethnicity || '', [
+      ethnicity: new UntypedFormControl(demographics?.ethnicity || '', [
         Validators.required,
       ]),
-      education: new FormControl(demographics?.education || '', [
+      education: new UntypedFormControl(demographics?.education || '', [
         Validators.required,
       ]),
-      occupation: new FormControl(demographics?.occupation || '', [
+      occupation: new UntypedFormControl(demographics?.occupation || '', [
         Validators.required,
       ]),
-      address: new FormControl(demographics?.address || '', [
+      address: new UntypedFormControl(demographics?.address || '', [
         Validators.required,
       ]),
-      phone: new FormControl(demographics?.phone || '', [
+      phone: new UntypedFormControl(demographics?.phone || '', [
         Validators.required,
         Validators.pattern('^[0-9]*$'),
         Validators.minLength(10),
         Validators.maxLength(10),
       ]),
-      medical: new FormControl(demographics?.medical || '', [
+      medical: new UntypedFormControl(demographics?.medical || '', [
         Validators.required,
       ]),
-      familymedical: new FormControl(demographics?.familymedical || '', [
+      familymedical: new UntypedFormControl(demographics?.familymedical || '', [
         Validators.required,
       ]),
-      surgeries: new FormControl(demographics?.surgeries || '', [
+      surgeries: new UntypedFormControl(demographics?.surgeries || '', [
         Validators.required,
       ]),
-      insurance: new FormControl(demographics?.insurance || '', [
+      insurance: new UntypedFormControl(demographics?.insurance || '', [
         Validators.required,
       ]),
     });

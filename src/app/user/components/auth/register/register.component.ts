@@ -5,7 +5,7 @@ import {
   ComponentFactoryResolver,
   ViewChild,
 } from '@angular/core';
-import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, NgForm, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ConfirmPasswordValidator } from 'src/app/shared/validations/confirm-password.validator';
 import { RegisterData } from 'src/app/user/model/auth.model';
@@ -21,7 +21,7 @@ import { PlaceholderDirective } from 'src/app/shared/placeholder/placeholder.dir
   styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent implements OnInit {
-  registerForm: FormGroup;
+  registerForm: UntypedFormGroup;
   isLoading = false; // to show/hide loader
   isSuccess = false;
   error: string = '';
@@ -44,7 +44,7 @@ export class RegisterComponent implements OnInit {
   @ViewChild(PlaceholderDirective, { static: false })
   alertHost: PlaceholderDirective;
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private authServive: AuthService,
     private router: Router,
     public cfResolver: ComponentFactoryResolver

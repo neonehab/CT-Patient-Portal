@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
   Validators,
   FormGroupDirective,
 } from '@angular/forms';
@@ -20,8 +20,8 @@ import { DatePipe } from '@angular/common';
 })
 export class ImmDetailsComponent implements OnInit {
   errors: any = {};
-  immForm: FormGroup;
-  immunizationForm: FormGroup;
+  immForm: UntypedFormGroup;
+  immunizationForm: UntypedFormGroup;
   isEdit: boolean = true;
   issecondEdit: boolean = true;
   immunization: Immunization;
@@ -31,7 +31,7 @@ export class ImmDetailsComponent implements OnInit {
   myDate = new Date();
 
   constructor(
-    private formbuilder: FormBuilder,
+    private formbuilder: UntypedFormBuilder,
     private router: Router,
     private ImmDetailsService: ImmDetailsService,
     private snackBar: MatSnackBar,
@@ -41,18 +41,18 @@ export class ImmDetailsComponent implements OnInit {
   //field validation
   createForm(immunization?: Immunization) {
     this.immForm = this.formbuilder.group({
-      vaccinename: new FormControl(immunization?.vaccinename || '', [
+      vaccinename: new UntypedFormControl(immunization?.vaccinename || '', [
         Validators.required,
       ]),
-      vaccinetype: new FormControl(immunization?.vaccinetype || ''),
-      date: new FormControl(immunization?.date || '', [Validators.required]),
-      doses1: new FormControl(immunization?.doses1 || '', [
+      vaccinetype: new UntypedFormControl(immunization?.vaccinetype || ''),
+      date: new UntypedFormControl(immunization?.date || '', [Validators.required]),
+      doses1: new UntypedFormControl(immunization?.doses1 || '', [
         Validators.required,
       ]),
     });
     this.immunizationForm = this.formbuilder.group({
-      date1: new FormControl(immunization?.date1 || '', [Validators.required]),
-      doses2: new FormControl(immunization?.doses2 || '', [
+      date1: new UntypedFormControl(immunization?.date1 || '', [Validators.required]),
+      doses2: new UntypedFormControl(immunization?.doses2 || '', [
         Validators.required,
       ]),
     });

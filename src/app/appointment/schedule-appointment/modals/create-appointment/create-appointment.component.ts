@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnChanges, OnInit, Inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -13,8 +13,8 @@ import { AuthService } from 'src/app/user/services/auth.service';
   styleUrls: ['./create-appointment.component.scss'],
 })
 export class CreateAppointmentComponent implements OnInit {
-  appointmentForm: FormGroup;
-  treatmentForm: FormGroup;
+  appointmentForm: UntypedFormGroup;
+  treatmentForm: UntypedFormGroup;
   maxDate: any;
   minDate: any;
   user_role: string;
@@ -29,7 +29,7 @@ export class CreateAppointmentComponent implements OnInit {
     'mental, emotional, and behavioral disorders',
   ];
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     public dialogRef: MatDialogRef<CreateAppointmentComponent>,
     @Inject(MAT_DIALOG_DATA) public data: [],
     public apService: AppointmentService,
