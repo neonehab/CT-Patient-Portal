@@ -9,12 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DeleteAppointmentComponent } from './schedule-appointment/modals/delete-appointment/delete-appointment.component';
 import { AppointmentsHistoryComponent } from './appointments-history/appointments-history.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
-import dayGridPlugin from '@fullcalendar/daygrid';
 import { DatePipe } from '@angular/common';
-FullCalendarModule.registerPlugins([
-  // register FullCalendar plugins
-  dayGridPlugin,
-]);
 
 @NgModule({
   declarations: [

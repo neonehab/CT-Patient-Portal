@@ -9,7 +9,7 @@ import {
 import { Router } from '@angular/router';
 import { Immunization } from '../../model/immunization';
 import { ImmDetailsService } from '../../services/imm-details.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatLegacySnackBar as MatSnackBar } from '@angular/material/legacy-snack-bar';
 import { DatePipe } from '@angular/common';
 
 @Component({

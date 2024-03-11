@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnChanges, OnInit, Inject } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatLegacyDialogRef as MatDialogRef } from '@angular/material/legacy-dialog';
 
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
 import { AppointmentService } from 'src/app/appointment/services/appointment.service';
 import { AuthService } from 'src/app/user/services/auth.service';
 

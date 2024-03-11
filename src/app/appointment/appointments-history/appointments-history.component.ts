@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { CalendarOptions } from '@fullcalendar/angular'; // useful for typechecking
+import { CalendarOptions } from '@fullcalendar/core';
+import dayGridPlugin from '@fullcalendar/daygrid';
 import { Appointment } from '../schedule-appointment/model/appointment.model';
 import { AppEvent } from '../schedule-appointment/model/event.model';
 import { AppointmentService } from '../services/appointment.service';
@@ -18,6 +19,7 @@ export class AppointmentsHistoryComponent implements OnInit {
   init() {
     let calendarOptions: CalendarOptions = {
       initialView: 'dayGridMonth',
+      plugins: [dayGridPlugin],
       events: this.appevents,
     };
 

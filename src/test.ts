@@ -12,7 +12,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from '@angular/material/legacy-dialog';
 import { MaterialModule } from './app/material.module';
 import { DatePipe } from '@angular/common';
 
@@ -27,13 +27,6 @@ localStorage.setItem(
     email: 'test@example.com',
   }),
 );
-
-declare const require: {
-  context(path: string, deep?: boolean, filter?: RegExp): {
-    keys(): string[];
-    <T>(id: string): T;
-  };
-};
 
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
@@ -62,8 +55,3 @@ TestBed.configureTestingModule = (moduleDef) => {
   moduleDef.schemas = [...(moduleDef.schemas || []), NO_ERRORS_SCHEMA];
   return configureTestingModule(moduleDef);
 };
-
-// Then we find all the tests.
-const context = require.context('./', true, /\.spec\.ts$/);
-// And load the modules.
-context.keys().map(context);

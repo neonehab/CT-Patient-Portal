@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { CreateAppointmentComponent } from './modals/create-appointment/create-appointment.component';
 import { Appointment } from './model/appointment.model';
 import { MatSort } from '@angular/material/sort';
-import { MatTable, MatTableDataSource } from '@angular/material/table';
+import { MatLegacyTable as MatTable, MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
 import { DeleteAppointmentComponent } from './modals/delete-appointment/delete-appointment.component';
 import { AppointmentService } from '../services/appointment.service';
 import { finalize, tap, filter, map } from 'rxjs/operators';

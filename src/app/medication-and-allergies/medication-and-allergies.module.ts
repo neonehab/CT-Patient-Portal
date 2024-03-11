@@ -7,11 +7,11 @@ import { MedicationFormComponent } from './components/medication-form/medication
 import { MedicationHistoryComponent } from './components/medication-history/medication-history.component';
 import { MedicationDetailsComponent } from './components/medication-details/medication-details.component';
 import { HttpClientModule } from '@angular/common/http';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSelectModule } from '@angular/material/select';
+import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
+import { MatLegacyFormFieldModule as MatFormFieldModule } from '@angular/material/legacy-form-field';
+import { MatLegacyInputModule as MatInputModule } from '@angular/material/legacy-input';
+import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button';
+import { MatLegacySelectModule as MatSelectModule } from '@angular/material/legacy-select';
 import { RouterModule } from '@angular/router';
 import { EditMedicationComponent } from './components/medication-history/modal/edit-medication/edit-medication.component';
 
