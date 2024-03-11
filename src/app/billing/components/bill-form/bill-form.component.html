@@ -110,12 +110,11 @@
   </form>
 </div>
 <button
-  printSectionId="demo"
   type="button"
   class="btn ngxbutton"
   mat-raised-button
   color="primary"
-  ngxPrint
+  (click)="printSection('demo')"
   *ngIf="!isEdit"
 >
   Print

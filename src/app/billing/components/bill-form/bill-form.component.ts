@@ -52,6 +52,25 @@ export class BillFormComponent implements OnInit {
     private snackBar: MatSnackBar
   ) {}
 
+  printSection(sectionId: string): void {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    const printWindow = window.open('', '_blank', 'width=900,height=700');
+    if (!printWindow) return;
+
+    printWindow.document.write(
+      `<!doctype html><html><head><title>Print</title>${Array.from(
+        document.querySelectorAll('link[rel="stylesheet"], style')
+      )
+        .map((element) => element.outerHTML)
+        .join('')}</head><body>${section.outerHTML}</body></html>`
+    );
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+  }
+
   createForm(billing?: Billing) {
     this.billForm = this.fb.group({
       // id: new FormControl(billing?.id || '', [Validators.required]),

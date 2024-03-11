@@ -10,7 +10,6 @@ import { MaterialModule } from '../material.module';
 import { BillFormComponent } from './components/bill-form/bill-form.component';
 
 import { PaymentMethodComponent } from './components/payment-method/payment-method.component';
-import { NgxPrintModule } from 'ngx-print';
 
 @NgModule({
   declarations: [BillingComponent, BillFormComponent, PaymentMethodComponent],
@@ -18,7 +17,6 @@ import { NgxPrintModule } from 'ngx-print';
     CommonModule,
     HttpClientModule,
     ReactiveFormsModule,
-    NgxPrintModule,
 
     MaterialModule,
     BillingRoutingModule,
